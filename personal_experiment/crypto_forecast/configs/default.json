@@ -1,0 +1,39 @@
+{
+  "venue": "coinbase",
+  "quote_currency": "USD",
+  "assets": {"BTC": "BTC-USD", "ETH": "ETH-USD", "ARB": "ARB-USD"},
+  "data_dir": "data",
+  "output_dir": "outputs",
+  "history_start": {"1h": "2024-11-01", "1d": "2024-01-01"},
+  "gap_policy": "halt_flat",
+  "max_filled_bars": 6,
+
+  "model": {
+    "model_repo": "NeoQuasar/Kronos-base",
+    "model_revision": "2b554741eca47781b64468546e77fef3e85130e6",
+    "tokenizer_repo": "NeoQuasar/Kronos-Tokenizer-base",
+    "tokenizer_revision": "0e0117387f39004a9016484a186a908917e22426",
+    "max_context": 512,
+    "clip": 5.0,
+    "pretraining_cutoff_per_paper": "2024-06"
+  },
+
+  "sampling": {"T": 1.0, "top_p": 0.9, "top_k": 0, "n_samples": 200, "seed": 20261224, "paths_per_batch": 100, "device": "auto", "kv_cache": true},
+
+  "runs": {
+    "hourly": {"interval": "1h", "lookback": 256, "horizons": [24, 168]},
+    "daily": {"interval": "1d", "lookback": 256, "horizons": [7, 30]}
+  },
+
+  "drawdown_thresholds": [0.05, 0.10, 0.20],
+  "event_moves": [-0.10, -0.05, 0.05, 0.10],
+
+  "backtest": {
+    "validation": ["2025-01-01", "2026-01-01"],
+    "test": ["2026-01-01", "2027-01-01"],
+    "origin_every": {"1h": "7D", "1d": "7D"},
+    "n_samples": 100,
+    "baseline_samples": 1000,
+    "baselines": ["persistence", "drift_rw", "hist_vol_mc", "block_bootstrap", "garch"]
+  }
+}
